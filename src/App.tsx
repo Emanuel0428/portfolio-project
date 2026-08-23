@@ -41,7 +41,7 @@ function App() {
         <title>Emanuel Londoño | Desarrollador Full Stack</title>
         <meta
           name="description"
-          content="Portafolio de Emanuel Londoño, Desarrollador Full Stack en TypeScript y .NET 8. SaaS multi-tenant en Nheo, desarrollo con IA en Cyclops SAS y Fitally, producto propio en producción."
+          content="Portafolio de Emanuel Londoño, Desarrollador Full Stack en TypeScript y .NET 8."
         />
         <meta property="og:title" content="Emanuel Londoño | Desarrollador Full Stack" />
         <meta

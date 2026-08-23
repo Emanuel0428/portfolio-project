@@ -47,27 +47,25 @@ export default function About() {
               Soy <strong className="font-semibold text-graphite dark:text-chalk">Emanuel Londoño</strong>,
               Desarrollador Full Stack en{' '}
               <strong className="font-semibold text-graphite dark:text-chalk">TypeScript y .NET 8</strong>.
-              Trabajo en dos entornos de producto a la vez: en{' '}
-              <strong className="font-semibold text-graphite dark:text-chalk">Nheo</strong> desarrollo el
-              módulo de billing y lidero el aseguramiento de calidad de una plataforma multi-tenant sobre
-              AWS; en <strong className="font-semibold text-graphite dark:text-chalk">Cyclops SAS</strong>{' '}
-              construyo servicios backend y integro IA en soluciones para clientes de logística, Fintech y
-              agro.
+              Trabajo en dos entornos de producto a la vez: en uno desarrollo el módulo de billing y
+              lidero el aseguramiento de calidad de una plataforma multi-tenant sobre AWS; en el otro
+              construyo servicios backend e integro IA en soluciones para clientes de logística,
+              Fintech y agro.
             </p>
             <p className="text-[16px] leading-[1.68] text-pretty text-graphite/[0.6] dark:text-chalk/[0.56]">
               En paralelo mantengo{' '}
               <strong className="font-semibold text-graphite dark:text-chalk">Fitally</strong>, un producto
-              propio en producción con suscripciones de pago activas: un solo backend, clientes móviles en
-              Capacitor y monetización con Paddle, gestionado de extremo a extremo.
+              propio en producción con suscripciones de pago activas: un solo backend, clientes móviles
+              en React Native y monetización con Paddle, gestionado de extremo a extremo.
             </p>
             <p className="text-[16px] leading-[1.68] text-pretty text-graphite/[0.6] dark:text-chalk/[0.56]">
               Estudio Ingeniería en Sistemas e Informática en la Universidad Pontificia Bolivariana de
-              Medellín, donde profundizo en DDD, Clean Architecture, CQRS y principios SOLID — fundamentos
-              que aplico en proyectos reales como mi Sistema de Conciliación Bancaria.
+              Medellín, donde profundizo en DDD, Clean Architecture, CQRS, principios SOLID, IA y Analítica de datos — 
+              fundamentos que aplico en proyectos reales como mi Sistema de Conciliación Bancaria.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              {['Inglés B2/C1', 'Remoto / Híbrido', 'Medellín, Colombia'].map((tag) => (
+              {['Inglés B2', 'Remoto / Híbrido', 'Medellín, Colombia'].map((tag) => (
                 <span
                   key={tag}
                   className="inline-flex items-center rounded-full border border-black/[0.06] bg-black/[0.03] px-3.5 py-2 text-[13px] font-medium text-graphite/[0.62] dark:border-white/[0.07] dark:bg-white/[0.05] dark:text-chalk/[0.62]"

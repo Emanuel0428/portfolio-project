@@ -34,8 +34,7 @@ export default function Hero() {
             <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-[#30d158] shadow-[0_0_0_4px_rgba(48,209,88,0.16)]" />
           </span>
           <span>
-            Full Stack en <strong className="font-semibold text-graphite dark:text-chalk">Nheo</strong> y{' '}
-            <strong className="font-semibold text-graphite dark:text-chalk">Cyclops SAS</strong>
+            Full Stack Dev
           </span>
         </motion.div>
 
@@ -75,10 +74,9 @@ export default function Hero() {
           {...rise(0.18)}
           className="mx-auto mb-10 max-w-[660px] text-[17px] leading-[1.62] tracking-body text-pretty text-graphite/[0.64] dark:text-chalk/[0.56]"
         >
-          Trabajo en dos entornos de producto: SaaS multi-tenant para call centers en Nheo y
-          desarrollo con IA en consultoría tecnológica en Cyclops SAS. Construyo backends robustos
+          Construyo backends robustos
           con arquitecturas limpias, aseguro la calidad con pruebas automatizadas y revisión de
-          código, y mantengo un producto propio en producción con pagos reales.
+          código.
         </motion.p>
 
         {/* Una sola acción principal; el resto en material ligero. */}
@@ -119,7 +117,7 @@ export default function Hero() {
             Medellín, Colombia
           </span>
           <span className="hidden h-[3px] w-[3px] rounded-full bg-current opacity-50 sm:block" />
-          <span>Inglés avanzado B2/C1</span>
+          <span>Inglés avanzado B2</span>
           <span className="hidden h-[3px] w-[3px] rounded-full bg-current opacity-50 sm:block" />
           <span>Remoto / Híbrido</span>
         </motion.div>

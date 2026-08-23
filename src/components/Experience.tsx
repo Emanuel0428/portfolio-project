@@ -17,7 +17,7 @@ interface Experience {
 const experiences: Experience[] = [
   {
     title: 'Desarrollador Full Stack & QA',
-    company: 'Nheo · SaaS para call centers',
+    company: 'Nheo',
     period: 'May 2026 — Presente',
     meta: 'Startup · Remoto',
     current: true,
@@ -51,7 +51,7 @@ const experiences: Experience[] = [
       'Diagnóstico y corrección de defectos en producción —errores 400 por validación, excepciones de referencia nula y consultas SQL sobre PostgreSQL— estabilizando el flujo de creación de rutas',
       'Integración de modelos LLM vía API dentro de las soluciones entregadas al cliente',
     ],
-    technologies: ['.NET 8', 'C#', 'TypeScript', 'React / Next.js', 'PostgreSQL', 'Docker', 'AWS'],
+    technologies: ['.NET 8', 'C#', 'Python', 'TypeScript', 'Angular', 'React / Next.js', 'PostgreSQL', 'Docker', 'AWS'],
   },
   {
     title: 'Desarrollador Full Stack Freelance',

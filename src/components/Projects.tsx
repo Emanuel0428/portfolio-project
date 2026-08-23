@@ -50,13 +50,13 @@ export default function Projects() {
       description:
         'Producto propio en producción: app multiplataforma de seguimiento nutricional y de entrenamiento, con suscripciones de pago activas.',
       fullDescription:
-        'Aplicación multiplataforma de seguimiento nutricional y de entrenamiento, en producción en fitally.mobile con suscripciones de pago activas. Arquitectura de un solo backend con clientes móviles empaquetados en Capacitor, evitando duplicar lógica de negocio entre web y app. Infraestructura, dominio y correo transaccional gestionados de extremo a extremo.',
+        'Aplicación multiplataforma de seguimiento nutricional y de entrenamiento, en producción en fitally.mobile con suscripciones de pago activas. Arquitectura de un solo backend con clientes móviles en React Native, evitando duplicar lógica de negocio entre web y app. Infraestructura, dominio y correo transaccional gestionados de extremo a extremo.',
       images: [],
-      tech: ['React', 'TypeScript', 'Capacitor', 'Node.js', 'PostgreSQL', 'Paddle'],
+      tech: ['React', 'TypeScript', 'React Native', 'Node.js', 'PostgreSQL', 'Paddle'],
       category: 'mobile',
       links: { demo: 'https://fitally.mobile', demoLabel: 'Ver producto' },
       features: [
-        'Un solo backend con clientes iOS y Android empaquetados en Capacitor, sin duplicar lógica de negocio',
+        'Un solo backend con clientes iOS y Android en React Native, sin duplicar lógica de negocio',
         'Monetización con Paddle: checkout, gestión de suscripciones y webhooks que sincronizan la licencia con la cuenta',
         'Seguimiento dual: calorías y macros por un lado, series, repeticiones y progresión por otro',
         'Backend Node.js + PostgreSQL con autenticación segura',

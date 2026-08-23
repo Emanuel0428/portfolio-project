@@ -13,7 +13,7 @@ const groups: Group[] = [
   {
     name: 'Frontend',
     hint: 'Interfaz y experiencia',
-    items: ['React 18', 'Next.js 13+', 'TypeScript', 'Vite', 'TailwindCSS', 'Context API'],
+    items: ['React 18', 'Next.js 13+', 'TypeScript', 'React Native', 'Vite', 'TailwindCSS', 'Context API'],
   },
   {
     name: 'Backend',
@@ -106,7 +106,7 @@ export default function Technologies() {
           {...rise(0.5)}
           className="mt-8 text-[14px] text-graphite/[0.52] dark:text-chalk/[0.52]"
         >
-          Idiomas: español nativo · inglés avanzado B2/C1.
+          Idiomas: español nativo · inglés avanzado B2.
         </motion.p>
       </div>
     </section>
