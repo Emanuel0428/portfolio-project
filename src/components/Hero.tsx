@@ -1,180 +1,146 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import Particles from './Particles';
 import { ChevronDown, Code2, Github, MapPin, Mail } from 'lucide-react';
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+
   const scrollToSection = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
+  // Resorte por defecto del sistema: damping 1.0, response 0.4 (sin rebote).
+  const rise = (delay: number) => ({
+    initial: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { type: 'spring' as const, bounce: 0, duration: 0.7, delay },
+  });
+
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 w-full h-full">
-        <Particles />
-      </div>
-      
-      {/* Decorative Gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-primary-500/20 to-purple-600/20 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-blue-500/20 to-primary-500/20 blur-3xl" />
-      </div>
-      
-      <div className="relative z-10 text-center max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Availability badge */}
+    <section
+      id="inicio"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+    >
+      <div className="relative z-10 mx-auto max-w-5xl px-5 py-28 text-center sm:px-8">
+        {/* Disponibilidad */}
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/10 dark:bg-gray-800/50 backdrop-blur-sm border border-white/20 dark:border-gray-700/50 text-sm text-gray-700 dark:text-gray-300"
+          {...rise(0)}
+          className="control mb-8 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3 pr-4 text-[13.5px] font-medium tracking-caption text-graphite/[0.78] dark:text-chalk/[0.78]"
         >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+          <span className="relative flex h-[7px] w-[7px]">
+            {!reduceMotion && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#30d158] opacity-75" />
+            )}
+            <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-[#30d158] shadow-[0_0_0_4px_rgba(48,209,88,0.16)]" />
           </span>
-          <span>Full Stack Developer & QA en <strong className="font-semibold">Nheo</strong></span>
+          <span>
+            Full Stack Dev
+          </span>
         </motion.div>
 
-        {/* Name */}
+        {/* Nombre: sin degradados sobre texto. */}
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6"
+          {...rise(0.06)}
+          className="mb-5 text-[clamp(3.25rem,11vw,6.75rem)] font-semibold leading-[0.94] tracking-display text-graphite dark:text-chalk"
         >
-          <span className="bg-gradient-to-r from-gray-900 via-primary-600 to-purple-600 dark:from-white dark:via-primary-400 dark:to-purple-400 bg-clip-text text-transparent">
-            Emanuel
-          </span>
+          Emanuel
           <br />
-          <span className="bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-            Londoño
-          </span>
+          Londoño
         </motion.h1>
-        
-        {/* Role Animation */}
+
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-2xl md:text-3xl lg:text-4xl text-gray-700 dark:text-gray-300 mb-8 font-light"
+          {...rise(0.12)}
+          className="mb-6 flex items-center justify-center gap-2.5 text-[clamp(1.125rem,3vw,1.625rem)] font-normal tracking-snug text-graphite/[0.66] dark:text-chalk/[0.66]"
         >
           <TypeAnimation
             sequence={[
               'Desarrollador Full Stack',
               2000,
-              'Especialista en TypeScript',
+              'TypeScript y .NET 8',
               2000,
-              'Arquitecturas Escalables',
+              'Arquitecturas escalables',
               2000,
-              'QA & Testing',
+              'QA y Testing',
               2000,
             ]}
             wrapper="span"
             speed={50}
             repeat={Infinity}
           />
+          <span className="block h-[1.1em] w-[2px] rounded-sm bg-primary-700 dark:bg-primary-500" />
         </motion.div>
 
-        {/* Description */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-12 leading-relaxed"
+          {...rise(0.18)}
+          className="mx-auto mb-10 max-w-[660px] text-[17px] leading-[1.62] tracking-body text-pretty text-graphite/[0.64] dark:text-chalk/[0.56]"
         >
-          Construyo aplicaciones web completas con mejoras medibles en rendimiento
-          y eficiencia. Me enfoco en backends robustos, sistemas bien diseñados y en
-          la integración de inteligencia artificial donde aporta valor real.
+          Construyo backends robustos
+          con arquitecturas limpias, aseguro la calidad con pruebas automatizadas y revisión de
+          código.
         </motion.p>
 
-        {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-wrap justify-center gap-4 mb-16"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+        {/* Una sola acción principal; el resto en material ligero. */}
+        <motion.div {...rise(0.24)} className="mb-11 flex flex-wrap items-center justify-center gap-3">
+          <button
             onClick={() => scrollToSection('proyectos')}
-            className="flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-primary-600 to-purple-600 text-white rounded-full font-medium text-lg
-                     hover:from-primary-700 hover:to-purple-700 transform transition-all duration-300
-                     shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)]"
+            className="pressable focus-ring inline-flex h-[52px] items-center gap-2.5 rounded-full bg-primary-700 px-6 text-[16px] font-semibold tracking-snug text-white shadow-[0_10px_32px_rgba(126,34,206,0.34)] dark:bg-primary-500 dark:shadow-[0_10px_32px_rgba(168,85,247,0.34)]"
           >
-            <Code2 className="w-5 h-5" />
-            <span>Ver Proyectos</span>
-          </motion.button>
+            <Code2 className="h-[18px] w-[18px]" />
+            <span>Ver proyectos</span>
+          </button>
 
-          <motion.button
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+          <button
             onClick={() => scrollToSection('contacto')}
-            className="flex items-center space-x-2 px-8 py-4 bg-white/10 dark:bg-gray-800/50 text-gray-900 dark:text-white rounded-full font-medium text-lg
-                     hover:bg-white/20 dark:hover:bg-gray-700/50 transform transition-all duration-300
-                     backdrop-blur-sm border border-white/20 dark:border-gray-700/50"
+            className="control pressable focus-ring inline-flex h-[52px] items-center gap-2.5 rounded-full px-6 text-[16px] font-medium tracking-snug text-graphite dark:text-chalk"
           >
-            <Mail className="w-5 h-5" />
+            <Mail className="h-[18px] w-[18px]" />
             <span>Contáctame</span>
-          </motion.button>
+          </button>
 
-          <motion.a
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+          <a
             href="https://github.com/Emanuel0428"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 px-8 py-4 bg-white/10 dark:bg-gray-800/50 text-gray-900 dark:text-white rounded-full font-medium text-lg
-                     hover:bg-white/20 dark:hover:bg-gray-700/50 transform transition-all duration-300
-                     backdrop-blur-sm border border-white/20 dark:border-gray-700/50"
+            className="control pressable focus-ring inline-flex h-[52px] items-center gap-2.5 rounded-full px-6 text-[16px] font-medium tracking-snug text-graphite dark:text-chalk"
           >
-            <Github className="w-5 h-5" />
+            <Github className="h-[18px] w-[18px]" />
             <span>GitHub</span>
-          </motion.a>
+          </a>
         </motion.div>
 
-        {/* Location */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-gray-600 dark:text-gray-300 mb-16"
+          {...rise(0.3)}
+          className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[14px] font-medium text-graphite/[0.52] dark:text-chalk/[0.52]"
         >
-          <span className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4" />
-            <span>Medellín, Colombia 🇨🇴</span>
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5" />
+            Medellín, Colombia
           </span>
-          <span className="hidden sm:block w-1 h-1 rounded-full bg-gray-400" />
-          <span>Inglés avanzado B2/C1</span>
-          <span className="hidden sm:block w-1 h-1 rounded-full bg-gray-400" />
+          <span className="hidden h-[3px] w-[3px] rounded-full bg-current opacity-50 sm:block" />
+          <span>Inglés avanzado B2</span>
+          <span className="hidden h-[3px] w-[3px] rounded-full bg-current opacity-50 sm:block" />
           <span>Remoto / Híbrido</span>
         </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="flex flex-col items-center"
-        >
-          <motion.button
-            onClick={() => scrollToSection('experiencia')}
-            className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
-          >
-            <motion.div 
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              <ChevronDown className="w-8 h-8" />
-            </motion.div>
-          </motion.button>
-        </motion.div>
       </div>
+
+      {/* Borde de scroll: el contenido se funde, sin línea dura. */}
+      <div className="scroll-edge" />
+      <button
+        onClick={() => scrollToSection('experiencia')}
+        className="focus-ring absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 rounded-panel px-4 py-2"
+        aria-label="Ir a Experiencia"
+      >
+        <span className="text-[11px] font-semibold uppercase tracking-label text-graphite/[0.5] dark:text-chalk/[0.5]">
+          Experiencia
+        </span>
+        <motion.span
+          animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+          className="text-graphite/[0.52] dark:text-chalk/[0.52]"
+        >
+          <ChevronDown className="h-5 w-5" />
+        </motion.span>
+      </button>
     </section>
   );
 }

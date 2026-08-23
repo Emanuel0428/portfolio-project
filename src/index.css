@@ -8,213 +8,155 @@
   }
 
   body {
-    @apply antialiased transition-colors duration-300;
+    @apply antialiased bg-chalk text-graphite dark:bg-ink dark:text-chalk;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
-  /* Custom scrollbar */
+  /* Sin scroll suave para quien pidió menos movimiento. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-gray-100 dark:bg-gray-800;
+    @apply bg-black/5 dark:bg-white/5;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-gradient-to-b from-primary-500 to-purple-600 rounded-full;
+    @apply rounded-full bg-black/20 dark:bg-white/15;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply from-primary-600 to-purple-700;
+    @apply bg-primary-700/60 dark:bg-primary-500/60;
   }
 
-  /* Selection colors */
   ::selection {
-    @apply bg-primary-500/20 text-primary-900 dark:text-primary-100;
+    @apply bg-primary-500/25 text-graphite dark:text-chalk;
   }
 }
 
 @layer components {
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24;
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28;
+  }
+
+  /* Etiqueta de sección: tracking positivo, versalita, acento. */
+  .section-label {
+    @apply text-[11px] font-semibold uppercase tracking-label text-primary-700 dark:text-primary-400;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl font-bold text-center mb-12
-           text-gray-900 dark:text-white;
+    @apply text-[40px] sm:text-[52px] leading-[1.05] font-semibold tracking-title
+           text-graphite dark:text-chalk;
   }
 
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r
-           from-primary-500 to-purple-600;
+  .section-lead {
+    @apply text-[17px] leading-[1.6] tracking-body
+           text-graphite/[0.64] dark:text-chalk/[0.56];
   }
 
-  /* Glassmorphism effect */
-  .glass {
-    @apply bg-white/10 dark:bg-gray-800/10 backdrop-blur-sm 
-           border border-white/20 dark:border-gray-700/20;
+  /* --- Materiales -------------------------------------------------------
+     El peso del vidrio marca la jerarquía. Nunca se apila una superficie
+     translúcida clara sobre otra. El borde superior más claro es la luz
+     que atrapa el material. */
+
+  .surface {
+    @apply rounded-card border border-black/[0.06] bg-white/80 shadow-card-light
+           backdrop-blur-material backdrop-saturate-150
+           dark:border-white/[0.08] dark:border-t-white/[0.13] dark:bg-white/[0.048] dark:shadow-card;
   }
 
-  .glass-card {
-    @apply bg-white/5 dark:bg-gray-800/5 backdrop-blur-md 
-           border border-white/10 dark:border-gray-700/10
-           rounded-2xl p-6 hover:bg-white/10 dark:hover:bg-gray-800/10
-           transition-all duration-300;
+  /* Un escalón por debajo: para contenido secundario dentro de una sección. */
+  .surface-soft {
+    @apply rounded-panel border border-black/[0.05] bg-white/70
+           backdrop-blur-material backdrop-saturate-150
+           dark:border-white/[0.07] dark:border-t-white/[0.11] dark:bg-white/[0.038];
   }
 
-  /* Modern gradient backgrounds */
-  .gradient-bg-1 {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* Chrome flotante: el contenido pasa por debajo. */
+  .chrome {
+    @apply border border-black/[0.06] bg-white/70 shadow-card-light
+           backdrop-blur-material backdrop-saturate-150
+           dark:border-white/[0.08] dark:border-t-white/[0.14] dark:bg-white/[0.055] dark:shadow-chrome;
   }
 
-  .gradient-bg-2 {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  /* Controles ligeros (botones secundarios, chips). */
+  .control {
+    @apply border border-black/[0.08] bg-white/70
+           backdrop-blur-control backdrop-saturate-150
+           dark:border-white/[0.10] dark:bg-white/[0.07];
   }
 
-  .gradient-bg-3 {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  /* Feedback al pulsar: instantáneo, no al soltar. */
+  .pressable {
+    @apply transition-transform duration-[140ms] ease-spring active:scale-[0.97];
   }
 
-  /* Animated gradient */
-  .animated-gradient {
-    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-    background-size: 400% 400%;
-    animation: gradient 15s ease infinite;
+  .liftable {
+    @apply transition duration-[280ms] ease-spring
+           hover:-translate-y-1 hover:border-black/[0.10] hover:bg-white/90
+           dark:hover:border-white/[0.13] dark:hover:bg-white/[0.062];
   }
 
-  /* Floating animation */
-  .float {
-    animation: float 6s ease-in-out infinite;
+  /* Borde de scroll: el contenido se funde con el chrome, sin línea dura. */
+  .scroll-edge {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 h-32
+           bg-gradient-to-t from-chalk via-chalk/70 to-transparent
+           dark:from-ink dark:via-ink/70;
   }
 
-  .float-delayed {
-    animation: float 6s ease-in-out infinite;
-    animation-delay: 2s;
+  /* Luz ambiental: aquí vive el color de marca, no en el texto. */
+  .ambient {
+    @apply pointer-events-none absolute rounded-full blur-[100px];
   }
 
-  /* Glow effects */
-  .glow-purple {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), 
-                0 0 40px rgba(168, 85, 247, 0.2), 
-                0 0 80px rgba(168, 85, 247, 0.1);
+  .grid-dots {
+    @apply pointer-events-none absolute inset-0 opacity-50;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    background-size: 34px 34px;
   }
 
-  .glow-blue {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 
-                0 0 40px rgba(59, 130, 246, 0.2), 
-                0 0 80px rgba(59, 130, 246, 0.1);
+  .dark .grid-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
   }
 
-  /* Text shimmer effect */
-  .shimmer {
-    background: linear-gradient(90deg, 
-      rgba(255,255,255,0) 0%, 
-      rgba(255,255,255,0.4) 50%, 
-      rgba(255,255,255,0) 100%);
-    background-size: 200% 100%;
-    animation: shimmer 2s infinite;
-  }
-
-  /* Morphing blob */
-  .blob {
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-    animation: morph 15s ease-in-out infinite;
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-4
+           focus-visible:ring-primary-700/25 dark:focus-visible:ring-primary-500/25;
   }
 }
 
-/* Custom animations */
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes morph {
-  0%, 100% {
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  }
-  25% {
-    border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
-  }
-  50% {
-    border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
-  }
-  75% {
-    border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-800;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gradient-to-b from-primary-500 to-purple-600 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply from-primary-600 to-purple-700;
-}
-
-/* Smooth theme transition */
-.transition-theme {
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
-}
-
-/* Selection styling */
-::selection {
-  @apply bg-primary-500/30 text-primary-900;
-}
-
-::-moz-selection {
-  @apply bg-primary-500/30 text-primary-900;
-}
-
-/* Focus styles */
-.focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-opacity-50;
-}
-
-/* Responsive typography */
 @layer utilities {
-  .text-responsive {
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
+  /* Reduced motion: se cambia el desplazamiento por fundido, se quita el rebote. */
+  @media (prefers-reduced-motion: reduce) {
+    .pressable,
+    .liftable {
+      transform: none !important;
+      transition-duration: 1ms !important;
+    }
   }
-  
-  .text-responsive-lg {
-    font-size: clamp(1.5rem, 5vw, 3rem);
-  }
-  
-  .text-responsive-xl {
-    font-size: clamp(2rem, 8vw, 6rem);
+
+  /* Reduced transparency: el vidrio se solidifica en vez de desaparecer. */
+  @media (prefers-reduced-transparency: reduce) {
+    .surface,
+    .surface-soft,
+    .chrome,
+    .control {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background-color: #ffffff !important;
+    }
+
+    .dark .surface,
+    .dark .surface-soft,
+    .dark .chrome,
+    .dark .control {
+      background-color: #17171c !important;
+    }
   }
 }
