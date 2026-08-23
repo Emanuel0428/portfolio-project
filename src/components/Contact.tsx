@@ -1,29 +1,54 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, Send, MapPin, Phone } from 'lucide-react';
+import { Mail, Send, MapPin, Github, Check, AlertCircle } from 'lucide-react';
+
+const EMAIL = 'emanuelosorio0428@gmail.com';
+
+const contactInfo = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: EMAIL,
+    hint: 'Respondo en menos de 24 horas',
+    href: `mailto:${EMAIL}`,
+  },
+  {
+    icon: MapPin,
+    label: 'Ubicación',
+    value: 'Medellín, Colombia',
+    hint: 'Disponible para remoto e híbrido',
+  },
+  {
+    icon: Github,
+    label: 'GitHub',
+    value: 'github.com/Emanuel0428',
+    hint: 'Abierto a proyectos y freelance',
+    href: 'https://github.com/Emanuel0428',
+  },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState({ name: '', email: '', message: '' });
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const reduceMotion = useReducedMotion();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrors({ name: '', email: '', message: '' });
 
-    if (!formData.name) setErrors((prev) => ({ ...prev, name: 'El nombre es requerido' }));
-    if (!/^\S+@\S+\.\S+$/.test(formData.email)) setErrors((prev) => ({ ...prev, email: 'Correo inválido' }));
-    if (!formData.message) setErrors((prev) => ({ ...prev, message: 'El mensaje es requerido' }));
-    if (!formData.name || !formData.email || !formData.message) return;
+    // Validación en línea, no al enviar a ciegas.
+    const nextErrors = {
+      name: formData.name ? '' : 'El nombre es requerido',
+      email: /^\S+@\S+\.\S+$/.test(formData.email) ? '' : 'Correo inválido',
+      message: formData.message ? '' : 'El mensaje es requerido',
+    };
+    setErrors(nextErrors);
+    if (nextErrors.name || nextErrors.email || nextErrors.message) return;
 
     setStatus('sending');
-    
-    // Simular envío
+    // TODO: conectar con EmailJS (@emailjs/browser ya está instalado). Hoy simula el envío.
     setTimeout(() => {
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
@@ -34,243 +59,210 @@ export default function Contact() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof typeof errors]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: 'Email',
-      value: 'cod2877@gmail.com',
-      description: 'Respondo en menos de 24 horas'
-    },
-    {
-      icon: MapPin,
-      title: 'Ubicación',
-      value: 'Medellín, Colombia',
-      description: 'Disponible para trabajo remoto'
-    },
-    {
-      icon: Phone,
-      title: 'Colaboración',
-      value: 'Proyectos & Freelance',
-      description: 'Abierto a nuevas oportunidades'
-    }
-  ];
+  const rise = (delay: number) => ({
+    initial: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 },
+    animate: inView ? { opacity: 1, y: 0 } : { opacity: 0 },
+    transition: { type: 'spring' as const, bounce: 0, duration: 0.7, delay },
+  });
+
+  const fieldClass =
+    'w-full rounded-control border border-black/[0.10] bg-white/70 px-4 text-[15.5px] tracking-snug text-graphite transition duration-150 placeholder:text-graphite/[0.38] focus:border-primary-700/[0.55] focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-700/[0.12] dark:border-white/[0.10] dark:bg-white/[0.06] dark:text-chalk dark:placeholder:text-chalk/[0.35] dark:focus:border-primary-500/[0.55] dark:focus:bg-white/[0.09] dark:focus:ring-primary-500/[0.16]';
 
   return (
-    <section id="contacto" className="section-container relative">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -left-40 w-96 h-96 rounded-full bg-gradient-to-br from-primary-500/15 to-purple-600/15 blur-[100px]" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-gradient-to-br from-pink-500/15 to-primary-500/15 blur-[100px]" />
-      </div>
+    <section id="contacto" ref={ref} className="section-container relative">
+      <div className="relative z-10 mx-auto max-w-5xl">
+        <motion.div {...rise(0)} className="mb-12 flex max-w-xl flex-col gap-3">
+          <span className="section-label">Contacto</span>
+          <h2 className="section-title">Hablemos</h2>
+          <p className="section-lead text-pretty">
+            ¿Tienes una idea o un proyecto en mente? Respondo en menos de 24 horas.
+          </p>
+        </motion.div>
 
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative z-10"
-      >
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl md:text-5xl font-bold mb-4"
-          >
-            ¡Hablemos <span className="bg-gradient-to-r from-primary-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">juntos!</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
-          >
-            ¿Tienes una idea increíble? ¿Quieres colaborar en un proyecto? ¡Me encantaría escucharte!
-          </motion.p>
-        </div>
+        <div className="grid items-start gap-5 lg:grid-cols-[0.85fr_1fr]">
+          <div className="flex flex-col gap-3">
+            {contactInfo.map((info, index) => {
+              const Icon = info.icon;
+              const content = (
+                <>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-control border border-primary-700/[0.16] bg-primary-700/[0.10] dark:border-primary-500/[0.22] dark:bg-primary-500/[0.14]">
+                    <Icon className="h-[19px] w-[19px] text-primary-700 dark:text-primary-400" />
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-[12.5px] font-semibold uppercase tracking-label text-graphite/[0.5] dark:text-chalk/[0.5]">
+                      {info.label}
+                    </span>
+                    <span className="truncate text-[16px] font-semibold tracking-snug text-graphite dark:text-chalk">
+                      {info.value}
+                    </span>
+                    <span className="text-[13.5px] text-graphite/[0.56] dark:text-chalk/[0.52]">
+                      {info.hint}
+                    </span>
+                  </div>
+                </>
+              );
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="space-y-8"
+              const className =
+                'surface-soft liftable focus-ring grid grid-cols-[44px_minmax(0,1fr)] items-center gap-4 p-5 text-left';
+
+              return (
+                <motion.div key={info.label} {...rise(0.08 + index * 0.06)}>
+                  {info.href ? (
+                    <a
+                      href={info.href}
+                      target={info.href.startsWith('http') ? '_blank' : undefined}
+                      rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className={className}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className={className}>{content}</div>
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <motion.form
+            {...rise(0.2)}
+            onSubmit={handleSubmit}
+            noValidate
+            className="surface flex flex-col gap-5 p-7 sm:p-8"
           >
-            <div className="glass-card p-8 rounded-3xl">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                Información de contacto
-              </h3>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <motion.div
-                    key={info.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
-                    className="flex items-start space-x-4"
-                  >
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
-                      <info.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                        {info.title}
-                      </h4>
-                      <p className="text-primary-600 dark:text-primary-400 font-medium mb-1">
-                        {info.value}
-                      </p>
-                      <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {info.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="name"
+                className="text-[13px] font-semibold text-graphite/[0.72] dark:text-chalk/[0.72]"
+              >
+                Nombre
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="¿Cómo te llamas?"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                className={`${fieldClass} h-[50px]`}
+              />
+              {errors.name && (
+                <p id="name-error" className="flex items-center gap-1.5 text-[13px] text-red-500">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                  {errors.name}
+                </p>
+              )}
             </div>
-          </motion.div>
 
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="glass-card p-8 rounded-3xl"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              Envíame un mensaje
-            </h3>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                  Nombre completo
-                </label>
-                <motion.input
-                  whileFocus={{ scale: 1.01 }}
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-white transition-all duration-300 backdrop-blur-sm"
-                  placeholder="Tu nombre aquí..."
-                />
-                {errors.name && (
-                  <motion.p 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-red-500 text-sm mt-1"
-                  >
-                    {errors.name}
-                  </motion.p>
-                )}
-              </div>
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="email"
+                className="text-[13px] font-semibold text-graphite/[0.72] dark:text-chalk/[0.72]"
+              >
+                Correo
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="tu@correo.com"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+                className={`${fieldClass} h-[50px]`}
+              />
+              {errors.email && (
+                <p id="email-error" className="flex items-center gap-1.5 text-[13px] text-red-500">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                  {errors.email}
+                </p>
+              )}
+            </div>
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                  Correo electrónico
-                </label>
-                <motion.input
-                  whileFocus={{ scale: 1.01 }}
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-white transition-all duration-300 backdrop-blur-sm"
-                  placeholder="tu@email.com"
-                />
-                {errors.email && (
-                  <motion.p 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-red-500 text-sm mt-1"
-                  >
-                    {errors.email}
-                  </motion.p>
-                )}
-              </div>
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="message"
+                className="text-[13px] font-semibold text-graphite/[0.72] dark:text-chalk/[0.72]"
+              >
+                Mensaje
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Cuéntame sobre tu proyecto"
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'message-error' : undefined}
+                className={`${fieldClass} resize-none py-3.5 leading-[1.55]`}
+              />
+              {errors.message && (
+                <p id="message-error" className="flex items-center gap-1.5 text-[13px] text-red-500">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                  {errors.message}
+                </p>
+              )}
+            </div>
 
-              <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                  Mensaje
-                </label>
-                <motion.textarea
-                  whileFocus={{ scale: 1.01 }}
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={5}
-                  className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-white transition-all duration-300 backdrop-blur-sm resize-none"
-                  placeholder="Cuéntame sobre tu proyecto o idea..."
-                />
-                {errors.message && (
-                  <motion.p 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-red-500 text-sm mt-1"
-                  >
-                    {errors.message}
-                  </motion.p>
-                )}
-              </div>
-
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <span className="text-[13px] text-graphite/[0.5] dark:text-chalk/[0.5]">
+                Tus datos solo se usan para responderte.
+              </span>
+              <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-purple-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-primary-500/25 hover:shadow-xl transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="pressable focus-ring inline-flex h-[50px] items-center gap-2.5 rounded-full bg-primary-700 px-6 text-[15.5px] font-semibold tracking-snug text-white shadow-[0_10px_28px_rgba(126,34,206,0.30)] disabled:cursor-not-allowed disabled:opacity-70 dark:bg-primary-500 dark:shadow-[0_10px_28px_rgba(168,85,247,0.30)]"
               >
                 {status === 'sending' ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>Enviando...</span>
+                    <span className="h-[17px] w-[17px] animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    <span>Enviando…</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-5 h-5" />
                     <span>Enviar mensaje</span>
+                    <Send className="h-[17px] w-[17px]" />
                   </>
                 )}
-              </motion.button>
+              </button>
+            </div>
 
-              {status === 'success' && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center space-x-2 text-green-600 bg-green-50 dark:bg-green-900/20 p-3 rounded-xl"
-                >
-                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <span className="font-medium">¡Mensaje enviado correctamente!</span>
-                </motion.div>
-              )}
+            {/* Confirmación y error: estado visible, no un silencio. */}
+            {status === 'success' && (
+              <motion.p
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                role="status"
+                className="flex items-center gap-2 rounded-control bg-[#30d158]/12 px-4 py-3 text-[14px] font-medium text-[#1a7f37] dark:text-[#4ade80]"
+              >
+                <Check className="h-4 w-4" />
+                Mensaje enviado correctamente.
+              </motion.p>
+            )}
 
-              {status === 'error' && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center space-x-2 text-red-600 bg-red-50 dark:bg-red-900/20 p-3 rounded-xl"
-                >
-                  <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-xs">!</span>
-                  </div>
-                  <span className="font-medium">Oops! Algo salió mal. Inténtalo de nuevo.</span>
-                </motion.div>
-              )}
-            </form>
-          </motion.div>
+            {status === 'error' && (
+              <motion.p
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                role="alert"
+                className="flex items-center gap-2 rounded-control bg-red-500/10 px-4 py-3 text-[14px] font-medium text-red-600 dark:text-red-400"
+              >
+                <AlertCircle className="h-4 w-4" />
+                Algo salió mal. Inténtalo de nuevo.
+              </motion.p>
+            )}
+          </motion.form>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

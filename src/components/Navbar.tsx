@@ -1,69 +1,55 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles, Code2, Home, User, Briefcase, Settings, Mail, FolderGit2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Menu, X, Code2, Home, User, Briefcase, Settings, Mail, FolderGit2 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+
+const menuItems = [
+  { id: 'inicio', label: 'Inicio', icon: Home },
+  { id: 'experiencia', label: 'Experiencia', icon: Briefcase },
+  { id: 'proyectos', label: 'Proyectos', icon: FolderGit2 },
+  { id: 'tecnologías', label: 'Tecnologías', icon: Settings },
+  { id: 'sobre-mí', label: 'Sobre mí', icon: User },
+  { id: 'contacto', label: 'Contacto', icon: Mail },
+];
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
   const [isVisible, setIsVisible] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  const menuItems = [
-    { id: 'inicio', label: 'Inicio', icon: Home },
-    { id: 'experiencia', label: 'Experiencia', icon: Briefcase },
-    { id: 'proyectos', label: 'Proyectos', icon: FolderGit2 },
-    { id: 'tecnologías', label: 'Tecnologías', icon: Settings },
-    { id: 'sobre-mí', label: 'Sobre Mí', icon: User },
-    { id: 'contacto', label: 'Contacto', icon: Mail },
-  ];
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      if (currentScrollY < 50) {
+      const y = window.scrollY;
+      if (y < 50) {
         setIsVisible(false);
         setIsMenuOpen(false);
-      } else if (currentScrollY > 150) {
-        if (currentScrollY > lastScrollY) {
-          setIsVisible(true);
-        } else {
-          setIsVisible(true);
-        }
+      } else if (y > 150) {
+        setIsVisible(true);
       } else {
         setIsVisible(false);
         setIsMenuOpen(false);
       }
-      
-      setLastScrollY(currentScrollY);
     };
 
-    let timeoutId: NodeJS.Timeout;
-    const throttledHandleScroll = () => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
+    let timeoutId: ReturnType<typeof setTimeout>;
+    const throttled = () => {
+      clearTimeout(timeoutId);
       timeoutId = setTimeout(handleScroll, 10);
     };
 
-    window.addEventListener('scroll', throttledHandleScroll, { passive: true });
-    
+    window.addEventListener('scroll', throttled, { passive: true });
     return () => {
-      window.removeEventListener('scroll', throttledHandleScroll);
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
+      window.removeEventListener('scroll', throttled);
+      clearTimeout(timeoutId);
     };
-  }, [lastScrollY]);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = menuItems.map(item => document.getElementById(item.id));
       const scrollPosition = window.scrollY + 100;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
+      for (let i = menuItems.length - 1; i >= 0; i--) {
+        const section = document.getElementById(menuItems[i].id);
         if (section && section.offsetTop <= scrollPosition) {
           setActiveSection(menuItems[i].id);
           break;
@@ -73,17 +59,15 @@ export default function Navbar() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const offsetTop = element.offsetTop - 80;
       window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
+        top: element.offsetTop - 80,
+        behavior: reduceMotion ? 'auto' : 'smooth',
       });
     }
     setIsMenuOpen(false);
@@ -92,142 +76,90 @@ export default function Navbar() {
   return (
     <motion.nav
       initial={{ y: -100, opacity: 0 }}
-      animate={{ 
-        y: isVisible ? 0 : -100,
-        opacity: isVisible ? 1 : 0
-      }}
-      transition={{ 
-        duration: 0.4, 
-        ease: 'easeInOut' 
-      }}
-      className="fixed top-0 left-0 right-0 z-50 px-4 py-3"
+      animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
+      transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
+      className="fixed inset-x-0 top-0 z-50 px-4 py-3"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="relative rounded-2xl bg-white/10 dark:bg-gray-900/10 backdrop-blur-md border border-white/20 dark:border-gray-700/20 shadow-lg shadow-black/5 dark:shadow-black/20">
-          <div className="px-6 py-4">
-            <div className="flex items-center justify-between">
-              {/* Logo */}
-              <motion.div 
-                className="flex items-center space-x-6 cursor-pointer group"
-                onClick={() => scrollToSection('inicio')}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+      <div className="mx-auto max-w-7xl">
+        <div className="chrome relative rounded-card">
+          <div className="flex items-center justify-between px-5 py-3">
+            <button
+              onClick={() => scrollToSection('inicio')}
+              className="pressable focus-ring flex items-center gap-2.5 rounded-full px-1"
+            >
+              <Code2 className="h-[18px] w-[18px] text-primary-700 dark:text-primary-500" />
+              <span className="text-[15px] font-semibold tracking-snug text-graphite dark:text-chalk">
+                Emanuel
+              </span>
+            </button>
+
+            {/* Escritorio */}
+            <div className="hidden items-center gap-0.5 md:flex">
+              {menuItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`pressable focus-ring relative rounded-full px-3.5 py-2 text-[14px] font-medium tracking-snug transition-colors duration-150 ${
+                      isActive
+                        ? 'text-graphite dark:text-chalk'
+                        : 'text-graphite/[0.55] hover:text-graphite dark:text-chalk/[0.55] dark:hover:text-chalk'
+                    }`}
+                  >
+                    <span className="relative z-10">{item.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="navActive"
+                        className="absolute inset-0 rounded-full bg-black/[0.06] dark:bg-white/[0.10]"
+                        transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="control pressable focus-ring flex h-11 w-11 items-center justify-center rounded-full text-graphite dark:text-chalk md:hidden"
+                aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={isMenuOpen}
               >
-                <div className="relative">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0"
-                  >
-                    <Code2 className="w-6 h-6 text-primary-600 dark:text-primary-400" />
-                  </motion.div>
-                  <motion.div
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                    className="relative"
-                  >
-                    <Sparkles className="w-4 h-4 text-purple-500 absolute -top-1 -right-1" />
-                  </motion.div>
-                </div>
-                <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-purple-600 dark:from-primary-400 dark:to-purple-400 bg-clip-text text-transparent">
-                  Emanuel
-                </span>
-              </motion.div>
-
-              {/* Desktop Navigation */}
-              <div className="hidden md:flex items-center space-x-1">
-                {menuItems.map((item) => {
-                  const IconComponent = item.icon;
-                  const isActive = activeSection === item.id;
-                  
-                  return (
-                    <motion.button
-                      key={item.id}
-                      onClick={() => scrollToSection(item.id)}
-                      className={`relative flex items-center space-x-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 ${
-                        isActive
-                          ? 'text-primary-600 dark:text-primary-400'
-                          : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400'
-                      }`}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <IconComponent className="w-4 h-4" />
-                      <span className="text-sm">{item.label}</span>
-                      
-                      {isActive && (
-                        <motion.div
-                          layoutId="activeIndicator"
-                          className="absolute inset-0 bg-primary-100 dark:bg-primary-900/30 rounded-xl -z-10"
-                          initial={false}
-                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                        />
-                      )}
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              {/* Theme Toggle & Mobile Menu Button */}
-              <div className="flex items-center space-x-3">
-                <ThemeToggle />
-                
-                {/* Mobile menu button */}
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="md:hidden p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={isMenuOpen ? 'close' : 'menu'}
-                      initial={{ rotate: -180, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 180, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                    </motion.div>
-                  </AnimatePresence>
-                </motion.button>
-              </div>
+                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
             </div>
           </div>
 
-          {/* Mobile Navigation */}
+          {/* Móvil: entra y sale por el mismo camino. */}
           <AnimatePresence>
             {isMenuOpen && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="md:hidden border-t border-white/20 dark:border-gray-700/20 overflow-hidden"
+                transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+                className="overflow-hidden border-t border-black/[0.06] dark:border-white/[0.08] md:hidden"
               >
-                <div className="px-6 py-4 space-y-2">
-                  {menuItems.map((item, index) => {
-                    const IconComponent = item.icon;
+                <div className="flex flex-col gap-1 px-3 py-3">
+                  {menuItems.map((item) => {
+                    const Icon = item.icon;
                     const isActive = activeSection === item.id;
-                    
                     return (
-                      <motion.button
+                      <button
                         key={item.id}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
                         onClick={() => scrollToSection(item.id)}
-                        className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition-all duration-300 ${
+                        className={`pressable focus-ring flex h-12 w-full items-center gap-3 rounded-panel px-4 text-[15px] font-medium tracking-snug ${
                           isActive
-                            ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400'
-                            : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800/50'
+                            ? 'bg-primary-700/[0.10] text-primary-700 dark:bg-primary-500/[0.16] dark:text-primary-300'
+                            : 'text-graphite/[0.64] hover:bg-black/[0.04] dark:text-chalk/[0.60] dark:hover:bg-white/[0.05]'
                         }`}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
                       >
-                        <IconComponent className="w-5 h-5" />
+                        <Icon className="h-[18px] w-[18px]" />
                         <span>{item.label}</span>
-                      </motion.button>
+                      </button>
                     );
                   })}
                 </div>
