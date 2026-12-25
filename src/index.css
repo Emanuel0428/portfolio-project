@@ -3,160 +3,20 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
-    @apply antialiased bg-chalk text-graphite dark:bg-ink dark:text-chalk;
-    font-feature-settings: 'cv11', 'ss01';
-  }
-
-  /* Sin scroll suave para quien pidió menos movimiento. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-black/5 dark:bg-white/5;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-black/20 dark:bg-white/15;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary-700/60 dark:bg-primary-500/60;
+    margin: 0;
+    background: #e9e8e4;
+    color: #3d1c4f;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    @apply bg-primary-500/25 text-graphite dark:text-chalk;
-  }
-}
-
-@layer components {
-  .section-container {
-    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28;
+    background: rgba(207, 56, 109, 0.25);
   }
 
-  /* Etiqueta de sección: tracking positivo, versalita, acento. */
-  .section-label {
-    @apply text-[11px] font-semibold uppercase tracking-label text-primary-700 dark:text-primary-400;
-  }
-
-  .section-title {
-    @apply text-[40px] sm:text-[52px] leading-[1.05] font-semibold tracking-title
-           text-graphite dark:text-chalk;
-  }
-
-  .section-lead {
-    @apply text-[17px] leading-[1.6] tracking-body
-           text-graphite/[0.64] dark:text-chalk/[0.56];
-  }
-
-  /* --- Materiales -------------------------------------------------------
-     El peso del vidrio marca la jerarquía. Nunca se apila una superficie
-     translúcida clara sobre otra. El borde superior más claro es la luz
-     que atrapa el material. */
-
-  .surface {
-    @apply rounded-card border border-black/[0.06] bg-white/80 shadow-card-light
-           backdrop-blur-material backdrop-saturate-150
-           dark:border-white/[0.08] dark:border-t-white/[0.13] dark:bg-white/[0.048] dark:shadow-card;
-  }
-
-  /* Un escalón por debajo: para contenido secundario dentro de una sección. */
-  .surface-soft {
-    @apply rounded-panel border border-black/[0.05] bg-white/70
-           backdrop-blur-material backdrop-saturate-150
-           dark:border-white/[0.07] dark:border-t-white/[0.11] dark:bg-white/[0.038];
-  }
-
-  /* Chrome flotante: el contenido pasa por debajo. */
-  .chrome {
-    @apply border border-black/[0.06] bg-white/70 shadow-card-light
-           backdrop-blur-material backdrop-saturate-150
-           dark:border-white/[0.08] dark:border-t-white/[0.14] dark:bg-white/[0.055] dark:shadow-chrome;
-  }
-
-  /* Controles ligeros (botones secundarios, chips). */
-  .control {
-    @apply border border-black/[0.08] bg-white/70
-           backdrop-blur-control backdrop-saturate-150
-           dark:border-white/[0.10] dark:bg-white/[0.07];
-  }
-
-  /* Feedback al pulsar: instantáneo, no al soltar. */
-  .pressable {
-    @apply transition-transform duration-[140ms] ease-spring active:scale-[0.97];
-  }
-
-  .liftable {
-    @apply transition duration-[280ms] ease-spring
-           hover:-translate-y-1 hover:border-black/[0.10] hover:bg-white/90
-           dark:hover:border-white/[0.13] dark:hover:bg-white/[0.062];
-  }
-
-  /* Borde de scroll: el contenido se funde con el chrome, sin línea dura. */
-  .scroll-edge {
-    @apply pointer-events-none absolute inset-x-0 bottom-0 h-32
-           bg-gradient-to-t from-chalk via-chalk/70 to-transparent
-           dark:from-ink dark:via-ink/70;
-  }
-
-  /* Luz ambiental: aquí vive el color de marca, no en el texto. */
-  .ambient {
-    @apply pointer-events-none absolute rounded-full blur-[100px];
-  }
-
-  .grid-dots {
-    @apply pointer-events-none absolute inset-0 opacity-50;
-    background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-    background-size: 34px 34px;
-  }
-
-  .dark .grid-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  }
-
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-4
-           focus-visible:ring-primary-700/25 dark:focus-visible:ring-primary-500/25;
-  }
-}
-
-@layer utilities {
-  /* Reduced motion: se cambia el desplazamiento por fundido, se quita el rebote. */
   @media (prefers-reduced-motion: reduce) {
-    .pressable,
-    .liftable {
-      transform: none !important;
-      transition-duration: 1ms !important;
-    }
-  }
-
-  /* Reduced transparency: el vidrio se solidifica en vez de desaparecer. */
-  @media (prefers-reduced-transparency: reduce) {
-    .surface,
-    .surface-soft,
-    .chrome,
-    .control {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      background-color: #ffffff !important;
-    }
-
-    .dark .surface,
-    .dark .surface-soft,
-    .dark .chrome,
-    .dark .control {
-      background-color: #17171c !important;
+    html {
+      scroll-behavior: auto;
     }
   }
 }
